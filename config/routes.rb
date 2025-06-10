@@ -32,4 +32,9 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   root "home#index"
+
+  # Catch-all route for client-side routing
+  get "*path", to: "home#index", constraints: ->(request) do
+    !request.xhr? && request.format.html?
+  end
 end

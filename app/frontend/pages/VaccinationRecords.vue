@@ -65,9 +65,9 @@
         </template>
         
         <template v-slot:item.actions="{ item }">
-          <v-btn icon="mdi-eye" size="small" color="info" class="mr-2" @click="viewRecord(item)"></v-btn>
-          <v-btn icon="mdi-pencil" size="small" color="warning" class="mr-2" @click="editRecord(item)"></v-btn>
-          <v-btn icon="mdi-delete" size="small" color="error" @click="confirmDelete(item)"></v-btn>
+          <v-btn variant="flat" icon="mdi-eye" size="small" class="mr-2" @click="viewRecord(item)"></v-btn>
+          <v-btn variant="flat" icon="mdi-pencil" size="small" class="mr-2" @click="editRecord(item)"></v-btn>
+          <v-btn variant="flat" icon="mdi-delete" size="small" @click="confirmDelete(item)"></v-btn>
         </template>
       </v-data-table>
     </v-card>
@@ -262,6 +262,7 @@
 
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue';
+import { useRouter } from 'vue-router';
 
 const records = ref([]);
 const loading = ref(true);
@@ -329,6 +330,8 @@ const headers = [
 const formTitle = computed(() => {
   return editedIndex.value === -1 ? 'New Vaccination Record' : 'Edit Vaccination Record';
 });
+
+const router = useRouter();
 
 onMounted(() => {
   fetchRecords();
@@ -534,6 +537,6 @@ function formatISODate(date) {
 }
 
 function navigateToScan() {
-  window.location.hash = '/scan';
+  router.push('/scan');
 }
 </script> 

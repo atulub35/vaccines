@@ -36,6 +36,7 @@
 
 <script setup>
 import { ref } from 'vue';
+import { useRouter, useRoute } from 'vue-router';
 
 const props = defineProps({
   title: {
@@ -44,6 +45,8 @@ const props = defineProps({
   }
 });
 
+const router = useRouter();
+const route = useRoute();
 const drawer = ref(true);
 
 const menuItems = [
@@ -54,12 +57,11 @@ const menuItems = [
   { title: 'Scan Vaccine', icon: 'mdi-barcode-scan', route: '/scan' }
 ];
 
-function navigate(route) {
-  window.location.hash = route;
+function navigate(path) {
+  router.push(path);
 }
 
-function isActive(route) {
-  return window.location.hash === '#' + route || 
-    (route === '/' && window.location.hash === '');
+function isActive(path) {
+  return route.path === path;
 }
 </script> 

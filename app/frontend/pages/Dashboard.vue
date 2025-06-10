@@ -94,6 +94,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue';
+import { useRouter } from 'vue-router';
 
 // Mock data - will be replaced with actual API calls
 const patientCount = ref(0);
@@ -109,6 +110,8 @@ const headers = [
   { title: 'Administrator', key: 'administrator' },
   { title: 'Location', key: 'location' }
 ];
+
+const router = useRouter();
 
 onMounted(async () => {
   // Fetch data from API when component is mounted
@@ -161,6 +164,6 @@ function formatDate(dateString) {
 }
 
 function navigate(route) {
-  window.location.hash = route;
+  router.push(route);
 }
 </script> 

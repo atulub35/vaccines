@@ -32,9 +32,9 @@
         </template>
         
         <template v-slot:item.actions="{ item }">
-          <v-btn icon="mdi-eye" size="small" color="info" class="mr-2" @click="viewPatient(item)"></v-btn>
-          <v-btn icon="mdi-pencil" size="small" color="warning" class="mr-2" @click="editPatient(item)"></v-btn>
-          <v-btn icon="mdi-delete" size="small" color="error" @click="confirmDelete(item)"></v-btn>
+          <v-btn variant="flat" icon="mdi-eye" size="small" class="mr-2" @click="viewPatient(item)"></v-btn>
+          <v-btn variant="flat" icon="mdi-pencil" size="small" class="mr-2" @click="editPatient(item)"></v-btn>
+          <v-btn variant="flat" icon="mdi-delete" size="small" @click="confirmDelete(item)"></v-btn>
         </template>
       </v-data-table>
     </v-card>
