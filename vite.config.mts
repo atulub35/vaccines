@@ -7,4 +7,12 @@ export default defineConfig({
     RubyPlugin(),
     vue(),
   ],
+  build: {
+    rollupOptions: {
+      input: {
+        main: 'app/frontend/entrypoints/main.js',
+        auth: 'app/frontend/entrypoints/auth.js'
+      }
+    }
+  }
 })
