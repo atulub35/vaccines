@@ -1,6 +1,13 @@
 Rails.application.routes.draw do
+  # Devise routes with custom controllers
+  devise_for :users, controllers: {
+    registrations: "users/registrations",
+    sessions: "users/sessions"
+  }
+
   namespace :api do
     namespace :v1 do
+      resources :users
       resources :vaccines do
         collection do
           get :search

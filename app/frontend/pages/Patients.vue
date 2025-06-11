@@ -45,7 +45,6 @@
         <v-card-title class="text-h5">
           Patient Details
           <v-spacer></v-spacer>
-          <v-btn icon="mdi-close" @click="viewDialog = false"></v-btn>
         </v-card-title>
         
         <v-card-text>
@@ -138,7 +137,6 @@
         <v-card-title class="text-h5">
           {{ formTitle }}
           <v-spacer></v-spacer>
-          <v-btn icon="mdi-close" @click="closeEditDialog"></v-btn>
         </v-card-title>
         
         <v-card-text>

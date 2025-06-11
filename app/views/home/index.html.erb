@@ -1,3 +1,9 @@
 <div id="app"></div>
 <%= vite_client_tag %>
 <%= vite_javascript_tag 'entrypoints/main.js' %>
+
+<% if user_signed_in? %>
+  <script>
+    window.currentUser = <%= raw @user_data.to_json %>;
+  </script>
+<% end %>

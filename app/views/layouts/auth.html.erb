@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Medic App - Authentication</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= vite_client_tag %>
+    <%= vite_javascript_tag 'auth' %>
+  </head>
+
+  <body>
+    <%= yield %>
+    
+    <div id="auth-app"></div>
+    
+    <% if notice %>
+      <script>
+        window.flashNotice = <%= raw notice.to_json %>;
+      </script>
+    <% end %>
+    
+    <% if alert %>
+      <script>
+        window.flashAlert = <%= raw alert.to_json %>;
+      </script>
+    <% end %>
+  </body>
+</html> 

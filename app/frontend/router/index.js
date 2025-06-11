@@ -4,6 +4,9 @@ import Patients from '../pages/Patients.vue'
 import Vaccines from '../pages/Vaccines.vue'
 import VaccinationRecords from '../pages/VaccinationRecords.vue'
 import ScanVaccine from '../pages/ScanVaccine.vue'
+import Profile from '../pages/Profile.vue'
+import Settings from '../pages/Settings.vue'
+import Users from '../pages/Users.vue'
 
 const routes = [
   {
@@ -30,6 +33,21 @@ const routes = [
     path: '/scan',
     name: 'ScanVaccine',
     component: ScanVaccine
+  },
+  {
+    path: '/profile',
+    name: 'Profile',
+    component: Profile
+  },
+  {
+    path: '/settings',
+    name: 'Settings',
+    component: Settings
+  },
+  {
+    path: '/users',
+    name: 'Users',
+    component: Users
   }
 ]
 

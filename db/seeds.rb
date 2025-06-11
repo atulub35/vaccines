@@ -13,6 +13,7 @@ puts "Clearing existing data..."
 VaccinationRecord.destroy_all
 Vaccine.destroy_all
 Patient.destroy_all
+User.destroy_all
 
 # Create vaccines
 puts "Creating vaccines..."
@@ -95,8 +96,9 @@ patients = [
   }
 ]
 
+created_patients = []
 patients.each do |patient_data|
-  Patient.create!(patient_data)
+  created_patients << Patient.create!(patient_data)
 end
 
 # Create vaccination records
@@ -109,12 +111,54 @@ vaccine_ids = Vaccine.pluck(:id)
     patient_id: patient_ids.sample,
     vaccine_id: vaccine_ids.sample,
     administered_at: rand(1..30).days.ago,
-    administrator: ["Dr. Smith", "Dr. Johnson", "Nurse Williams"].sample,
-    location: ["Main Clinic", "Children's Hospital", "Community Center"].sample,
-    dosage: ["0.5 ml", "0.3 ml"].sample,
+    administrator: [ "Dr. Smith", "Dr. Johnson", "Nurse Williams" ].sample,
+    location: [ "Main Clinic", "Children's Hospital", "Community Center" ].sample,
+    dosage: [ "0.5 ml", "0.3 ml" ].sample,
     notes: "Routine vaccination",
     batch_number: "BATCH#{rand(1000..9999)}"
   )
+end
+
+# Create users with different roles
+puts "Creating users..."
+
+# Create admin user
+admin = User.create!(
+  email: 'admin@example.com',
+  password: 'password123',
+  password_confirmation: 'password123',
+  role: :admin
+)
+puts "Admin user created: #{admin.email}"
+
+# Create doctor user
+doctor = User.create!(
+  email: 'doctor@example.com',
+  password: 'password123',
+  password_confirmation: 'password123',
+  role: :doctor
+)
+puts "Doctor user created: #{doctor.email}"
+
+# Create nurse user
+nurse = User.create!(
+  email: 'nurse@example.com',
+  password: 'password123',
+  password_confirmation: 'password123',
+  role: :nurse
+)
+puts "Nurse user created: #{nurse.email}"
+
+# Create patient users linked to existing patients
+created_patients.each_with_index do |patient, index|
+  patient_user = User.create!(
+    email: patient.email,
+    password: 'password123',
+    password_confirmation: 'password123',
+    role: :patient,
+    patient_id: patient.id
+  )
+  puts "Patient user created: #{patient_user.email}"
 end
 
 puts "Seed data created successfully!"

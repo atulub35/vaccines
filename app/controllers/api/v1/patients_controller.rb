@@ -2,24 +2,26 @@ module Api
   module V1
     class PatientsController < ApplicationController
       skip_before_action :verify_authenticity_token
-      before_action :set_patient, only: [:show, :update, :destroy]
+      before_action :set_patient, only: [ :show, :update, :destroy ]
 
       def index
+        @patients = policy_scope(Patient)
+
         if params[:query].present?
-          @patients = Patient.search(params[:query])
-        else
-          @patients = Patient.all
+          @patients = @patients.search(params[:query])
         end
-        
+
         render json: @patients
       end
 
       def show
-        render json: @patient.as_json(methods: [:age])
+        authorize @patient
+        render json: @patient.as_json(methods: [ :age ])
       end
 
       def create
         @patient = Patient.new(patient_params)
+        authorize @patient
 
         if @patient.save
           render json: @patient, status: :created
@@ -29,6 +31,8 @@ module Api
       end
 
       def update
+        authorize @patient
+
         if @patient.update(patient_params)
           render json: @patient
         else
@@ -37,6 +41,8 @@ module Api
       end
 
       def destroy
+        authorize @patient
+
         if @patient.destroy
           render json: { message: "Patient deleted successfully" }
         else
@@ -45,11 +51,12 @@ module Api
       end
 
       def search
+        authorize Patient, :search?
         query = params[:query]
-        
+
         if query.present?
-          @patients = Patient.search(query)
-          render json: @patients.as_json(methods: [:age])
+          @patients = policy_scope(Patient).search(query)
+          render json: @patients.as_json(methods: [ :age ])
         else
           render json: { error: "Search query is required" }, status: :bad_request
         end

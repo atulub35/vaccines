@@ -2,43 +2,48 @@
   <div>
     <h1 class="text-h4 mb-4">Dashboard</h1>
     <v-row>
-      <v-col cols="12" md="4">
+      <!-- Patients card - only visible to medical staff -->
+      <v-col v-if="canViewPatients" cols="12" md="4">
         <v-card class="mb-4">
-          <v-card-title>
-            <v-icon left color="primary" class="mr-2">mdi-account-group</v-icon>
-            Patients
-          </v-card-title>
-          <v-card-text>
+          <v-card-title class="d-flex align-center justify-space-between">
+            <div>
+              <v-icon left color="primary" class="mr-2">mdi-account-group</v-icon>
+              Patients
+            </div>
             <div class="text-h4 text-center">{{ patientCount }}</div>
-          </v-card-text>
+          </v-card-title>
           <v-card-actions>
             <v-btn block color="primary" @click="navigate('/patients')">View Patients</v-btn>
           </v-card-actions>
         </v-card>
       </v-col>
-      <v-col cols="12" md="4">
+      
+      <!-- Vaccines card - only visible to medical staff -->
+      <v-col v-if="canViewPatients" cols="12" md="4">
         <v-card class="mb-4">
-          <v-card-title>
-            <v-icon left color="primary" class="mr-2">mdi-needle</v-icon>
-            Vaccines
-          </v-card-title>
-          <v-card-text>
+          <v-card-title class="d-flex align-center justify-space-between">
+            <div>
+              <v-icon left color="primary" class="mr-2">mdi-needle</v-icon>
+              Vaccines
+            </div>
             <div class="text-h4 text-center">{{ vaccineCount }}</div>
-          </v-card-text>
+          </v-card-title>
           <v-card-actions>
             <v-btn block color="primary" @click="navigate('/vaccines')">View Vaccines</v-btn>
           </v-card-actions>
         </v-card>
       </v-col>
-      <v-col cols="12" md="4">
+      
+      <!-- Vaccination Records card - visible to all users -->
+      <v-col :cols="12" :md="calculateColumnWidth">
         <v-card class="mb-4">
-          <v-card-title>
-            <v-icon left color="primary" class="mr-2">mdi-clipboard-text</v-icon>
-            Vaccination Records
-          </v-card-title>
-          <v-card-text>
+          <v-card-title class="d-flex align-center justify-space-between">
+            <div>
+              <v-icon left color="primary" class="mr-2">mdi-clipboard-text</v-icon>
+              Vaccination Records
+            </div>
             <div class="text-h4 text-center">{{ vaccinationRecordCount }}</div>
-          </v-card-text>
+          </v-card-title>
           <v-card-actions>
             <v-btn block color="primary" @click="navigate('/vaccination-records')">View Records</v-btn>
           </v-card-actions>
@@ -60,28 +65,38 @@
       </v-col>
     </v-row>
     
-    <v-row class="mt-4">
+    <!-- Quick Actions - Only show relevant actions based on role -->
+    <v-row v-if="isLoggedIn" class="mt-4">
       <v-col cols="12">
         <v-card>
           <v-card-title>Quick Actions</v-card-title>
           <v-card-text>
             <v-row>
-              <v-col cols="12" md="4">
-                <v-btn block color="success" @click="navigate('/scan')">
-                  <v-icon left>mdi-barcode-scan</v-icon>
+              <!-- Scan Vaccine - Only for medical staff -->
+              <v-col v-if="canScanVaccines" cols="12" :md="calculateActionWidth">
+                <v-btn block color="info" @click="navigate('/scan')" prepend-icon="mdi-barcode-scan">
                   Scan Vaccine
                 </v-btn>
               </v-col>
-              <v-col cols="12" md="4">
-                <v-btn block color="info" @click="navigate('/patients/new')">
-                  <v-icon left>mdi-account-plus</v-icon>
+              
+              <!-- Add Patient - Only for medical staff -->
+              <v-col v-if="canViewPatients" cols="12" :md="calculateActionWidth">
+                <v-btn block color="info" @click="navigate('/patients/new')" prepend-icon="mdi-account-plus">
                   Add Patient
                 </v-btn>
               </v-col>
-              <v-col cols="12" md="4">
-                <v-btn block color="warning" @click="navigate('/vaccines/new')">
-                  <v-icon left>mdi-plus</v-icon>
+              
+              <!-- Add Vaccine - Only for doctors and admins -->
+              <v-col v-if="canManageVaccines" cols="12" :md="calculateActionWidth">
+                <v-btn block color="info" @click="navigate('/vaccines/new')" prepend-icon="mdi-plus">
                   Add Vaccine
+                </v-btn>
+              </v-col>
+              
+              <!-- User Management - Only for admins -->
+              <v-col v-if="isAdmin" cols="12" :md="calculateActionWidth">
+                <v-btn block color="info" @click="navigate('/users')" prepend-icon="mdi-account-cog">
+                  User Management
                 </v-btn>
               </v-col>
             </v-row>
@@ -93,8 +108,19 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, computed } from 'vue';
 import { useRouter } from 'vue-router';
+import { useUserPermissions } from '../composables/useUserPermissions';
+
+// Get user permissions
+const {
+  isLoggedIn,
+  isAdmin,
+  isMedicalStaff,
+  canViewPatients,
+  canManageVaccines,
+  canScanVaccines
+} = useUserPermissions();
 
 // Mock data - will be replaced with actual API calls
 const patientCount = ref(0);
@@ -102,6 +128,21 @@ const vaccineCount = ref(0);
 const vaccinationRecordCount = ref(0);
 const recentRecords = ref([]);
 const loading = ref(false);
+
+// Dynamic layout calculations
+const calculateColumnWidth = computed(() => {
+  return canViewPatients.value ? 4 : 12;
+});
+
+const calculateActionWidth = computed(() => {
+  let visibleActions = 0;
+  if (canScanVaccines.value) visibleActions++;
+  if (canViewPatients.value) visibleActions++;
+  if (canManageVaccines.value) visibleActions++;
+  if (isAdmin.value) visibleActions++;
+  
+  return visibleActions > 0 ? 12 / Math.min(visibleActions, 3) : 12;
+});
 
 const headers = [
   { title: 'Patient Name', key: 'patient_name' },

@@ -2,29 +2,31 @@ module Api
   module V1
     class VaccinesController < ApplicationController
       skip_before_action :verify_authenticity_token
-      before_action :set_vaccine, only: [:show, :update, :destroy]
+      before_action :set_vaccine, only: [ :show, :update, :destroy ]
 
       def index
+        @vaccines = policy_scope(Vaccine)
+
         if params[:query].present?
           query = params[:query].downcase
-          @vaccines = Vaccine.where("LOWER(name) LIKE ? OR LOWER(manufacturer) LIKE ? OR LOWER(barcode) LIKE ? OR LOWER(batch_number) LIKE ?", 
+          @vaccines = @vaccines.where("LOWER(name) LIKE ? OR LOWER(manufacturer) LIKE ? OR LOWER(barcode) LIKE ? OR LOWER(batch_number) LIKE ?",
                                  "%#{query}%", "%#{query}%", "%#{query}%", "%#{query}%")
         elsif params[:barcode].present?
           # Exact match for barcode scanning
-          @vaccines = Vaccine.where(barcode: params[:barcode])
-        else
-          @vaccines = Vaccine.all
+          @vaccines = @vaccines.where(barcode: params[:barcode])
         end
-        
+
         render json: @vaccines
       end
 
       def show
+        authorize @vaccine
         render json: @vaccine
       end
 
       def create
         @vaccine = Vaccine.new(vaccine_params)
+        authorize @vaccine
 
         if @vaccine.save
           render json: @vaccine, status: :created
@@ -34,6 +36,8 @@ module Api
       end
 
       def update
+        authorize @vaccine
+
         if @vaccine.update(vaccine_params)
           render json: @vaccine
         else
@@ -42,6 +46,8 @@ module Api
       end
 
       def destroy
+        authorize @vaccine
+
         if @vaccine.destroy
           render json: { message: "Vaccine deleted successfully" }
         else
@@ -50,11 +56,12 @@ module Api
       end
 
       def search
+        authorize Vaccine, :search?
         query = params[:query]
-        
+
         if query.present?
           query = query.downcase
-          @vaccines = Vaccine.where("LOWER(name) LIKE ? OR LOWER(manufacturer) LIKE ? OR LOWER(barcode) LIKE ? OR LOWER(batch_number) LIKE ?", 
+          @vaccines = policy_scope(Vaccine).where("LOWER(name) LIKE ? OR LOWER(manufacturer) LIKE ? OR LOWER(barcode) LIKE ? OR LOWER(batch_number) LIKE ?",
                                  "%#{query}%", "%#{query}%", "%#{query}%", "%#{query}%")
           render json: @vaccines
         else
