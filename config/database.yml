@@ -80,6 +80,4 @@ test:
 #
 production:
   <<: *default
-  database: medic_production
-  username: medic
-  password: <%= ENV["MEDIC_DATABASE_PASSWORD"] %>
+  url: <%= ENV['DATABASE_URL'] %>

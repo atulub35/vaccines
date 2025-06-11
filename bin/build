@@ -4,7 +4,7 @@ set -o errexit
 
 # Build front-end assets
 yarn install
-yarn build
+NODE_ENV=production yarn build
 
 # Build back-end assets
 bundle install
