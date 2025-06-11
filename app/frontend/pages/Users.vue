@@ -2,8 +2,7 @@
   <div>
     <v-card class="mb-4" elevation="0">
       <v-card-title class="d-flex align-center">
-        <v-icon size="large" class="mr-2">mdi-account-group</v-icon>
-        User Management
+        <h1 class="text-h4">Users</h1>
         <v-spacer></v-spacer>
         <v-btn
           color="primary"
@@ -18,12 +17,6 @@
         <v-alert v-if="!isAdmin" type="warning" class="mb-4">
           You must be an administrator to manage users.
         </v-alert>
-        
-        <!-- Debug info -->
-        <div class="mb-4 pa-2" style="background-color: #f5f5f5; border-radius: 4px;">
-          <div>Admin: {{ isAdmin ? 'Yes' : 'No' }}</div>
-          <div>Users: {{ users.length }}</div>
-        </div>
         
         <v-data-table
           v-if="isAdmin"

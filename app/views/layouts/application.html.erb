@@ -1,11 +1,18 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Medic" %></title>
+    <title><%= content_for(:title) || "Vaccines" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
+
+    <!-- Open Graph meta tags -->
+    <meta property="og:title" content="<%= content_for(:title) || "Vaccines" %>">
+    <meta property="og:description" content="<%= content_for(:description) || "Vaccine management system" %>">
+    <meta property="og:image" content="<%= asset_url('OG.jpg') %>">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="<%= request.original_url %>">
 
     <%= yield :head %>
 

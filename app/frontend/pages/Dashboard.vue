@@ -64,46 +64,6 @@
           </v-data-table>
       </v-col>
     </v-row>
-    
-    <!-- Quick Actions - Only show relevant actions based on role -->
-    <v-row v-if="isLoggedIn" class="mt-4">
-      <v-col cols="12">
-        <v-card>
-          <v-card-title>Quick Actions</v-card-title>
-          <v-card-text>
-            <v-row>
-              <!-- Scan Vaccine - Only for medical staff -->
-              <v-col v-if="canScanVaccines" cols="12" :md="calculateActionWidth">
-                <v-btn block color="info" @click="navigate('/scan')" prepend-icon="mdi-barcode-scan">
-                  Scan Vaccine
-                </v-btn>
-              </v-col>
-              
-              <!-- Add Patient - Only for medical staff -->
-              <v-col v-if="canViewPatients" cols="12" :md="calculateActionWidth">
-                <v-btn block color="info" @click="navigate('/patients/new')" prepend-icon="mdi-account-plus">
-                  Add Patient
-                </v-btn>
-              </v-col>
-              
-              <!-- Add Vaccine - Only for doctors and admins -->
-              <v-col v-if="canManageVaccines" cols="12" :md="calculateActionWidth">
-                <v-btn block color="info" @click="navigate('/vaccines/new')" prepend-icon="mdi-plus">
-                  Add Vaccine
-                </v-btn>
-              </v-col>
-              
-              <!-- User Management - Only for admins -->
-              <v-col v-if="isAdmin" cols="12" :md="calculateActionWidth">
-                <v-btn block color="info" @click="navigate('/users')" prepend-icon="mdi-account-cog">
-                  User Management
-                </v-btn>
-              </v-col>
-            </v-row>
-          </v-card-text>
-        </v-card>
-      </v-col>
-    </v-row>
   </div>
 </template>
 
