@@ -10,6 +10,18 @@ A comprehensive application for tracking and managing vaccine administration wit
 - **Barcode Scanning**: Scan vaccine barcodes for quick data entry and error reduction
 - **Data Reporting**: Access and export vaccination data for government authorities
 
+## Live Demo
+[https://outsider-284373f8936c.herokuapp.com](https://vaccines-2a024e175df6.herokuapp.com/)
+
+User Name
+```bash
+atul612@gmail.com
+```
+Password
+```bash
+12345678
+```
+
 ## Technology Stack
 
 - **Backend**: Ruby on Rails
